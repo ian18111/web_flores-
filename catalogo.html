@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Florería El Jardín</title>
+    
+    <style>
+        /* (Tus estilos de antes van aquí - sin cambios) */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; background-color: #fcfaf8; color: #333; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        header { background-color: #004d40; color: white; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 2.5em; font-family: 'Georgia', serif; }
+        nav ul { list-style: none; padding: 0; margin-top: 10px; }
+        nav li { display: inline-block; margin: 0 15px; }
+        nav a { color: white; text-decoration: none; font-weight: bold; font-size: 1.1em; }
+        nav a:hover { text-decoration: underline; }
+        footer { text-align: center; padding: 25px; margin-top: 40px; background-color: #333; color: #aaa; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
+        .product-card { background-color: white; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); overflow: hidden; text-align: center; transition: transform 0.3s, box-shadow 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        .product-card img { width: 100%; height: 250px; object-fit: cover; }
+        .product-card h3 { font-size: 1.4em; margin: 15px 0 10px 0; color: #004d40; }
+        .product-card .price { font-size: 1.3em; font-weight: bold; color: #ff6f61; margin-bottom: 15px; }
+        .product-card button { background-color: #004d40; color: white; border: none; padding: 12px 25px; margin-bottom: 20px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: background-color 0.3s; }
+        .product-card button:hover { background-color: #006a5a; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Florería El Jardín</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="carrito.html">🛒 Carrito</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="catalogo" class="container">
+            <h2>Nuestro Catálogo Completo</h2>
+            
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x300.png?text=Ramo+de+Rosas" alt="Ramo de Rosas Rojas">
+                    <h3>Ramo de Rosas Rojas</h3>
+                    <p class="price">$25.000</p>
+                    <button class="add-to-cart-btn" data-name="Ramo de Rosas Rojas" data-price="25000">Añadir al Carrito</button>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x300.png?text=Arreglo+de+Lirios" alt="Arreglo de Lirios Blancos">
+                    <h3>Arreglo de Lirios</h3>
+                    <p class="price">$30.000</p>
+                    <button class="add-to-cart-btn" data-name="Arreglo de Lirios" data-price="30000">Añadir al Carrito</button>
+                </div>
+
+                <div classs="product-card">
+                    <img src="https://via.placeholder.com/300x300.png?text=Ramo+de+Girasoles" alt="Ramo de Girasoles">
+                    <h3>Ramo de Girasoles</h3>
+                    <p class="price">$22.000</p>
+                    <button class="add-to-cart-btn" data-name="Ramo de Girasoles" data-price="22000">Añadir al Carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x300.png?text=Ramo+Primaveral" alt="Ramo Primaveral Variado">
+                    <h3>Mix Primaveral</h3>
+                    <p class="price">$28.000</p>
+                    <button class="add-to-cart-btn" data-name="Mix Primaveral" data-price="28000">Añadir al Carrito</button>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x300.png?text=Orquídea+Blanca" alt="Orquídea Blanca en Maceta">
+                    <h3>Orquídea Blanca</h3>
+                    <p class="price">$35.000</p>
+                    <button class="add-to-cart-btn" data-name="Orquídea Blanca" data-price="35000">Añadir al Carrito</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x300.png?text=Ramo+de+Tulipanes" alt="Ramo de Tulipanes">
+                    <h3>Ramo de Tulipanes</h3>
+                    <p class="price">$27.000</p>
+                    <button class="add-to-cart-btn" data-name="Ramo de Tulipanes" data-price="27000">Añadir al Carrito</button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Florería El Jardín. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // 1. Encontrar todos los botones con la clase 'add-to-cart-btn'
+        const buttons = document.querySelectorAll('.add-to-cart-btn');
+
+        // 2. Recorrer cada botón y agregarle un "detector de clics"
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                // 3. Cuando se hace clic, obtener los datos del botón
+                const name = button.dataset.name;
+                const price = parseFloat(button.dataset.price); // Convertir el precio a un número
+
+                // 4. Obtener el carrito actual de localStorage (o crear uno vacío)
+                // JSON.parse convierte el texto guardado de vuelta a un objeto
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+                // 5. Agregar el nuevo producto al carrito
+                cart.push({ name: name, price: price });
+
+                // 6. Guardar el carrito actualizado en localStorage
+                // JSON.stringify convierte el objeto en texto para guardarlo
+                localStorage.setItem('cart', JSON.stringify(cart));
+
+                // 7. Avisar al usuario
+                alert('¡"' + name + '" ha sido añadido a tu carrito!');
+            });
+        });
+    </script>
+    </body>
+</html>

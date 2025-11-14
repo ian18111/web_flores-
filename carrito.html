@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Florería El Jardín</title>
+    
+    <style>
+        /* (Estilos Generales - idénticos) */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; background-color: #fcfaf8; color: #333; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        header { background-color: #004d40; color: white; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 2.5em; font-family: 'Georgia', serif; }
+        nav ul { list-style: none; padding: 0; margin-top: 10px; }
+        nav li { display: inline-block; margin: 0 15px; }
+        nav a { color: white; text-decoration: none; font-weight: bold; font-size: 1.1em; }
+        nav a:hover { text-decoration: underline; }
+        footer { text-align: center; padding: 25px; margin-top: 40px; background-color: #333; color: #aaa; }
+        
+        /* (Nuevos estilos para el carrito) */
+        .cart-container { max-width: 800px; margin: 20px auto; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .cart-container h2 { color: #004d40; text-align: center; }
+        .cart-empty-message { font-size: 1.2em; color: #666; text-align: center; }
+        
+        #cart-items { margin-top: 20px; }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 1.1em;
+        }
+        .cart-item strong { color: #333; }
+        .cart-item span { color: #ff6f61; font-weight: bold; }
+
+        #cart-total {
+            text-align: right;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #004d40;
+        }
+
+        /* (Botón de vaciar carrito) */
+        .clear-cart-button {
+            background-color: #d9534f; /* Rojo */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            display: block;
+            width: 200px;
+            margin: 20px auto 0 auto;
+        }
+        .clear-cart-button:hover { background-color: #c9302c; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Florería El Jardín</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="carrito.html">🛒 Carrito</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container cart-container">
+            <h2>Mi Carrito de Compras</h2>
+            
+            <p class="cart-empty-message">Tu carrito está actualmente vacío.</p>
+            
+            <div id="cart-items"></div>
+
+            <div id="cart-total" style="display: none;"></div>
+
+            <button id="clear-cart-btn" class="clear-cart-button" style="display: none;">Vaciar Carrito</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Florería El Jardín. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Este script se ejecuta apenas se carga la página
+        window.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            const emptyMessage = document.querySelector('.cart-empty-message');
+            const clearCartButton = document.getElementById('clear-cart-btn');
+            
+            let total = 0;
+            
+            // 1. Obtener el carrito de localStorage
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // 2. Revisar si el carrito está vacío
+            if (cart.length === 0) {
+                // Mostrar el mensaje de "vacío"
+                emptyMessage.style.display = 'block';
+            } else {
+                // Ocultar el mensaje de "vacío"
+                emptyMessage.style.display = 'none';
+
+                // 3. Recorrer cada ítem del carrito y mostrarlo
+                cart.forEach(item => {
+                    // Crear un nuevo div para el ítem
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('cart-item');
+
+                    // Formatear el precio (ej: 25000 -> 25.000)
+                    const formattedPrice = item.price.toLocaleString('es-CL');
+                    
+                    // Agregar el HTML dentro del div
+                    itemElement.innerHTML = `
+                        <strong>${item.name}</strong>
+                        <span>$${formattedPrice}</span>
+                    `;
+                    
+                    // Añadir el elemento a la página
+                    cartItemsContainer.appendChild(itemElement);
+
+                    // 4. Sumar al total
+                    total += item.price;
+                });
+
+                // 5. Mostrar el total y el botón de vaciar
+                const formattedTotal = total.toLocaleString('es-CL');
+                cartTotalElement.innerHTML = `Total: $${formattedTotal}`;
+                cartTotalElement.style.display = 'block';
+                clearCartButton.style.display = 'block';
+            }
+
+            // 6. Funcionalidad del botón "Vaciar Carrito"
+            clearCartButton.addEventListener('click', () => {
+                if (confirm('¿Estás seguro de que quieres vaciar el carrito?')) {
+                    // Borrar el carrito de localStorage
+                    localStorage.removeItem('cart');
+                    // Recargar la página para que se actualice
+                    location.reload();
+                }
+            });
+        });
+    </script>
+    </body>
+</html>
